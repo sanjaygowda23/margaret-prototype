@@ -279,16 +279,19 @@ async function recordingStopped(current) {
   }
 
   setMode('hearing');
+  const session = sessionId;
   let text;
   try {
     const blob = new Blob(current.chunks, { type: current.recorder.mimeType || mic.type });
     const result = await post('/api/hear', { sessionId, audio: await toBase64(blob), mimeType: blob.type });
     text = result.text;
   } catch (err) {
+    if (sessionId !== session) return; // the student has gone back to the start
     setMode('idle');
     notice(`${err.message} You can also type below.`);
     return;
   }
+  if (sessionId !== session) return;
   setMode('idle');
   if (!text) {
     notice('Your voice was recorded, but no words could be made out. Try again a little closer to the microphone, or type below.');
@@ -329,10 +332,12 @@ async function takeTurn(text) {
   const mine = addMessage('student', text);
   mine.classList.add('pending');
 
+  const session = sessionId;
   let result;
   try {
     result = await post('/api/turn', { sessionId, text });
   } catch (err) {
+    if (sessionId !== session) return; // the student has gone back to the start
     // Nothing was saved on the server, so give the words back for another try.
     mine.remove();
     $('type-input').value = text;
@@ -342,6 +347,7 @@ async function takeTurn(text) {
     return;
   }
 
+  if (sessionId !== session) return;
   $('type-input').value = '';
   if (result.status !== 'active') {
     mine.remove(); // what the student said about themselves is not kept on screen
@@ -450,9 +456,12 @@ async function finish(button, onError) {
   const label = button.textContent;
   button.disabled = true;
   button.textContent = 'Writing your feedback…';
+  const session = sessionId;
   try {
-    showFeedback((await post('/api/feedback', { sessionId })).feedback);
+    const { feedback } = await post('/api/feedback', { sessionId });
+    if (sessionId === session) showFeedback(feedback);
   } catch (err) {
+    if (sessionId !== session) return;
     onError(err.message);
   } finally {
     button.textContent = label;
@@ -499,6 +508,24 @@ async function start() {
   }
 }
 
+// ---------- Back to the start page ----------
+
+function goHome() {
+  const inProgress = !ended && (document.querySelector('.student:not(.pending)') || ['recording', 'hearing', 'thinking'].includes(mode));
+  if (inProgress && !window.confirm('Leave this conversation and go back to the start page?\n\nIt is not saved anywhere, so it will be lost.')) return;
+  stopListening();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if ($('pause-screen').open) $('pause-screen').close();
+  sessionId = null; // anything still on its way for the old session is ignored
+  ended = true;
+  setMode('stopped');
+  notice();
+  show('start');
+  $('start-button').focus();
+}
+
+document.querySelectorAll('.home-link').forEach((button) => button.addEventListener('click', goHome));
+$('home-button').addEventListener('click', goHome);
 $('start-button').addEventListener('click', start);
 $('again-button').addEventListener('click', start);
 $('mic').addEventListener('click', toggleRecording);

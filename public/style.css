@@ -81,6 +81,11 @@ h1:focus { outline: none; }
 }
 .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
 .wordmark-sub { font-weight: 450; color: var(--ink-soft); font-size: 16px; }
+/* On the practice and feedback screens the wordmark takes you home */
+.home-link { border: 0; padding: 4px 8px 4px 0; margin: -4px 0; background: none; color: inherit; font-family: inherit; cursor: pointer; border-radius: 999px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.home-link .mark { transition: transform .15s; }
+.home-link:hover .mark { transform: scale(1.08); }
+.home-link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .mark {
   display: inline-grid;
   place-items: center;
@@ -424,7 +429,7 @@ h1:focus { outline: none; }
   body { font-size: 17px; }
   .start-notes ul { grid-template-columns: minmax(0, 1fr); }
   .bar { gap: 12px; }
-  .bar .wordmark { display: none; } /* the title and the action are enough here */
+  .bar .wordmark { font-size: 0; gap: 0; padding-right: 0; } /* only the M circle stays: it is the way home */
   /* Her face says whose room this is; the title stays for screen readers */
   .bar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .bar-center { justify-content: flex-start; }
