@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { callGemini, ModelError } from './lib/model.js';
 import { checkDistress } from './lib/safety.js';
-import { newState, applyLabels, soundsLikeAgreement } from './lib/trust.js';
+import { newState, applyLabels, soundsLikeAgreement, trustLevel } from './lib/trust.js';
 import { OPENING_LINE, SAFE_REFUSAL, labelRequest, cleanLabels, replyRequest, cleanReply } from './lib/persona.js';
 import { feedbackRequest, checkFeedback } from './lib/feedback.js';
 import { audioType, MAX_AUDIO_CHARS, hearRequest, cleanHeard } from './lib/hearing.js';
@@ -22,6 +22,7 @@ const PAGES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/margaret.svg': ['margaret.svg', 'image/svg+xml'],
 };
 
 class HttpError extends Error {
@@ -97,7 +98,9 @@ export function createApp({ callModel = callGemini, log = () => {} } = {}) {
       session.state = state;
       session.messages.push({ who: 'student', text: said }, { who: 'margaret', text: reply });
       log(`${state.history.at(-1).behaviours.join(', ') || 'no labels'} | trust ${state.trust} | may agree: ${state.mayAgree} | outcome: ${state.outcome}`);
-      return { status: 'active', reply, outcome: state.outcome };
+      // Her mood is shown as her expression, as a carer would see it. The
+      // trust number itself never leaves the server.
+      return { status: 'active', reply, outcome: state.outcome, mood: trustLevel(state.trust) };
     },
 
     // Turns a recording into text and gives it back. It changes nothing in the

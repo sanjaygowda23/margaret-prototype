@@ -184,3 +184,19 @@ test('nothing can be heard once the role-play has stopped', async (t) => {
   await s.say(UPSET);
   assert.equal((await s.hear(b64('hello'))).code, 409);
 });
+
+test('each turn says how she looks, never the trust number', async (t) => {
+  const kind = await open(t);
+  const answer = await kind.say(HELLO);
+  assert.equal(answer.mood, 'guarded');
+  assert.equal(JSON.stringify(answer).includes('trust'), false);
+  const rushed = await open(t);
+  assert.equal((await rushed.say("Come on Margaret, you have to shower now. I've got five others waiting.")).mood, 'upset');
+});
+
+test('the portrait is served as an image', async (t) => {
+  const { base } = await open(t);
+  const res = await fetch(`${base}/margaret.svg`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /image\/svg\+xml/);
+});

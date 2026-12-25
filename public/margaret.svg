@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cartoon portrait of Margaret">
+  <!-- Margaret, 82, retired seamstress. Flat cartoon in the app's colours.
+       The expression groups (.mood-guarded, .mood-warm, .mood-upset) are shown
+       or hidden by CSS from data-mood on the element that holds this drawing.
+       Used as a plain image, only the guarded face shows. -->
+  <style>
+    .mood-warm, .mood-upset { display: none; }
+    [data-mood="warm"] .mood-guarded, [data-mood="upset"] .mood-guarded { display: none; }
+    [data-mood="warm"] .mood-warm, [data-mood="upset"] .mood-upset { display: inline; }
+  </style>
+  <defs>
+    <clipPath id="m-circle"><circle cx="120" cy="120" r="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#m-circle)">
+    <rect width="240" height="240" fill="#f1e6eb"/>
+
+    <!-- hair behind the head -->
+    <ellipse cx="120" cy="118" rx="70" ry="74" fill="#c9cfd3"/>
+
+    <!-- shoulders: plum cardigan over a cream blouse -->
+    <path d="M18 240 C24 196 58 176 120 174 C182 176 216 196 222 240 Z" fill="#5e2a42"/>
+    <path d="M94 176 L120 214 L146 176 C138 172 128 170 120 170 C112 170 102 172 94 176 Z" fill="#f4ede4"/>
+    <!-- neck -->
+    <path d="M102 150 L102 178 C110 186 130 186 138 178 L138 150 Z" fill="#e8b994"/>
+    <!-- cardigan buttons -->
+    <circle cx="120" cy="222" r="3.4" fill="#f4ede4"/>
+    <circle cx="120" cy="236" r="3.4" fill="#f4ede4"/>
+
+    <!-- tape measure draped round her neck -->
+    <path d="M92 172 C100 190 104 206 100 240 L88 240 C91 206 88 192 80 176 Z" fill="#e9b949"/>
+    <path d="M148 172 C140 190 136 206 140 240 L152 240 C149 206 152 192 160 176 Z" fill="#e9b949"/>
+    <g stroke="#7a5a12" stroke-width="1.6" stroke-linecap="round">
+      <path d="M86 186 l6 -1"/><path d="M89 196 l6 -1"/><path d="M91 206 l7 0"/><path d="M91 216 l6 0"/><path d="M90 226 l7 0"/>
+      <path d="M154 186 l-6 -1"/><path d="M151 196 l-6 -1"/><path d="M149 206 l-7 0"/><path d="M149 216 l-6 0"/><path d="M150 226 l-7 0"/>
+    </g>
+
+    <!-- ears with pearl earrings -->
+    <ellipse cx="66" cy="124" rx="9" ry="13" fill="#eebf9a"/>
+    <ellipse cx="174" cy="124" rx="9" ry="13" fill="#eebf9a"/>
+    <circle cx="66" cy="140" r="4" fill="#ffffff"/>
+    <circle cx="174" cy="140" r="4" fill="#ffffff"/>
+
+    <!-- face -->
+    <ellipse cx="120" cy="122" rx="52" ry="58" fill="#f3cba8"/>
+
+    <!-- soft white curls framing the face, and a bun on top -->
+    <g fill="#e4e8eb">
+      <circle cx="120" cy="40" r="20"/>
+      <circle cx="84" cy="72" r="20"/><circle cx="104" cy="62" r="20"/><circle cx="128" cy="60" r="20"/><circle cx="152" cy="68" r="20"/>
+      <circle cx="70" cy="92" r="16"/><circle cx="172" cy="90" r="17"/>
+      <circle cx="64" cy="110" r="11"/><circle cx="176" cy="108" r="11"/>
+    </g>
+    <path d="M80 76 C96 66 112 70 120 78 C128 70 146 66 162 78" fill="none" stroke="#c9cfd3" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- cheeks -->
+    <ellipse cx="88" cy="140" rx="11" ry="7" fill="#e9a08c" opacity=".45"/>
+    <ellipse cx="152" cy="140" rx="11" ry="7" fill="#e9a08c" opacity=".45"/>
+
+    <!-- nose and laughter lines -->
+    <path d="M120 116 C116 128 114 134 120 137" fill="none" stroke="#c98d6c" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M98 146 C96 152 98 158 102 161" fill="none" stroke="#d9a07f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M142 146 C144 152 142 158 138 161" fill="none" stroke="#d9a07f" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- ========== guarded: level brows, straight look, flat mouth ========== -->
+    <g class="mood-guarded">
+      <path d="M86 96 L108 98" stroke="#a7aeb3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M132 98 L154 96" stroke="#a7aeb3" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="98" cy="114" r="4.6" fill="#2a2024"/>
+      <circle cx="142" cy="114" r="4.6" fill="#2a2024"/>
+      <path d="M90 109 C95 107 101 107 106 109" fill="none" stroke="#2a2024" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <path d="M134 109 C139 107 145 107 150 109" fill="none" stroke="#2a2024" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <path d="M107 154 C114 156 126 156 133 154" fill="none" stroke="#9c4f4a" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- ========== warm: soft raised brows, smiling eyes, a real smile ========== -->
+    <g class="mood-warm">
+      <path d="M86 94 C92 90 102 90 108 93" fill="none" stroke="#a7aeb3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M132 93 C138 90 148 90 154 94" fill="none" stroke="#a7aeb3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M91 116 C95 110 101 110 105 116" fill="none" stroke="#2a2024" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M135 116 C139 110 145 110 149 116" fill="none" stroke="#2a2024" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M84 118 l-5 3" stroke="#d9a07f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M156 118 l5 3" stroke="#d9a07f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M104 150 C112 162 128 162 136 150" fill="#9c4f4a"/>
+      <path d="M108 151 C114 154 126 154 132 151" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- ========== upset: brows pulled together, eyes narrowed, down-turned mouth ========== -->
+    <g class="mood-upset">
+      <path d="M86 92 L108 100" stroke="#a7aeb3" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M132 100 L154 92" stroke="#a7aeb3" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M91 113 L105 113" stroke="#2a2024" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M135 113 L149 113" stroke="#2a2024" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="98" cy="115.5" r="3" fill="#2a2024"/>
+      <circle cx="142" cy="115.5" r="3" fill="#2a2024"/>
+      <path d="M106 160 C112 152 128 152 134 160" fill="none" stroke="#9c4f4a" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- round reading glasses, drawn last so they sit over the eyes -->
+    <g fill="none" stroke="#3b2a30" stroke-width="3.2">
+      <circle cx="98" cy="114" r="16"/>
+      <circle cx="142" cy="114" r="16"/>
+      <path d="M114 112 C117 108 123 108 126 112"/>
+      <path d="M82 110 L70 106"/>
+      <path d="M158 110 L170 106"/>
+    </g>
+    <g fill="#ffffff" opacity=".35">
+      <path d="M88 106 C90 102 94 100 98 100 L96 104 C93 104 91 106 90 108 Z"/>
+      <path d="M132 106 C134 102 138 100 142 100 L140 104 C137 104 135 106 134 108 Z"/>
+    </g>
+  </g>
+</svg>

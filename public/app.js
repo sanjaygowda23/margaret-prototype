@@ -12,6 +12,7 @@ const ECHO_GAP_MS = 350; // lets the speakers fall silent before the mic is allo
 let sessionId = null;
 let mode = 'idle'; // idle, recording, hearing, thinking, speaking or stopped
 let ended = false; // feedback shown or session locked: nothing left to lose
+let outcome = 'none'; // how the wash was settled, from the last turn
 
 // ---------- Server ----------
 
@@ -65,10 +66,38 @@ function setMode(next) {
   button.setAttribute('aria-disabled', String(!mic.ready || !['idle', 'recording'].includes(next)));
   button.classList.toggle('recording', next === 'recording');
   button.classList.toggle('busy', ['hearing', 'thinking'].includes(next));
+  $('margaret-face').classList.toggle('thinking', next === 'thinking');
+  $('bar-face').classList.toggle('thinking', next === 'thinking');
   $('mic-label').textContent = mic.ready || next !== 'idle' ? BUTTON[next] : 'Microphone off';
   $('mic-time').hidden = next !== 'recording';
   $('type-form').querySelector('button').disabled = next !== 'idle';
   $('finish-button').disabled = next !== 'idle' || !document.querySelector('.student:not(.pending)');
+}
+
+// ---------- Margaret's face ----------
+
+const MOOD_WORDS = { guarded: 'looks wary', warm: 'looks pleased to see you', upset: 'looks upset' };
+
+// The drawing is placed inline (not as an <img>) so CSS can switch her
+// expression. It goes in twice: the side panel (wide screens) and the top bar
+// (phones). Each copy gets its own clip id, so hiding one never breaks the other.
+const FACE_SLOTS = () => [$('margaret-face').querySelector('.face-art'), $('bar-face')];
+fetch('margaret.svg')
+  .then((r) => (r.ok ? r.text() : ''))
+  .then((svg) => {
+    if (!svg) return;
+    const clean = svg.replace(/ role="img"| aria-label="[^"]*"/g, '');
+    FACE_SLOTS().forEach((slot, i) => { slot.innerHTML = clean.replaceAll('m-circle', `m-circle-${i}`); });
+  })
+  .catch(() => {});
+
+function setMood(mood) {
+  if (!MOOD_WORDS[mood]) return;
+  const face = $('margaret-face');
+  if (face.dataset.mood === mood) return;
+  face.dataset.mood = mood;
+  $('bar-face').dataset.mood = mood;
+  $('face-caption').textContent = `Margaret ${MOOD_WORDS[mood]}.`;
 }
 
 function notice(message = '') {
@@ -319,6 +348,8 @@ async function takeTurn(text) {
     return showPause(result.status);
   }
   mine.classList.remove('pending');
+  outcome = result.outcome ?? outcome;
+  setMood(result.mood);
   await margaretSays(result.reply);
   if (result.outcome !== 'none' && mode === 'idle') {
     $('status').textContent = 'This could be a natural place to finish. You can also keep talking.';
@@ -389,7 +420,16 @@ function point(title, { text, quote }) {
   return box;
 }
 
+const OUTCOME_TEXT = {
+  none: 'The conversation ended before the wash was settled. That is fine: what matters is how you spoke with her.',
+  shower: 'Margaret agreed to a shower, in her own words.',
+  basin_wash: 'Margaret agreed to a warm wash at the basin, in her own words.',
+  later: 'You agreed to come back later. A respectful “not today” is a good result.',
+  refused: 'Margaret said no, and you accepted it. That is a good result.',
+};
+
 function showFeedback({ areas, tryNext }) {
+  $('feedback-outcome').textContent = OUTCOME_TEXT[outcome] ?? '';
   speechSynthesis?.cancel();
   $('feedback-areas').replaceChildren(
     ...Object.entries(AREA_NAMES).map(([key, name]) => {
@@ -442,6 +482,8 @@ async function start() {
     const result = await post('/api/start');
     sessionId = result.sessionId;
     ended = false;
+    outcome = 'none';
+    setMood('guarded');
     $('messages').replaceChildren();
     $('type-input').value = '';
     show('talk');

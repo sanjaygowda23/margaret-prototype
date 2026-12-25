@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e8edef">
+  <meta name="theme-color" content="#f2f4f3">
   <meta name="color-scheme" content="light">
   <title>Margaret: care conversation practice</title>
   <link rel="icon" href="data:,">
@@ -11,69 +11,152 @@
 </head>
 <body>
 
+<!-- ============ Start: meet Margaret through her "About me" profile ============ -->
 <main id="start" class="screen start">
-  <div class="start-copy">
-    <h1>Practise a care conversation with Margaret</h1>
-    <p>Margaret is 82, a retired seamstress with mild memory loss. It is mid-morning, and she does not feel like a shower.</p>
-    <p>You are the care student who has just come into her room. Talk with her as you would in person. Getting her into the shower is not the aim: a respectful “not today” is a good result.</p>
-    <button id="start-button" class="button">Start the conversation</button>
-    <p id="start-error" class="error" role="alert"></p>
+  <header class="topbar">
+    <p class="wordmark"><span class="mark" aria-hidden="true">M</span>Margaret <span class="wordmark-sub">Care conversation practice</span></p>
+  </header>
+
+  <div class="start-body">
+    <section class="intro" aria-labelledby="start-title">
+      <h1 id="start-title">Practise a care conversation</h1>
+      <p class="lead">Margaret is 82 and does not feel like a shower this morning. Talk with her as you would in her room. Getting her into the shower is not the aim: a respectful “not today” is a good result.</p>
+
+      <div class="start-action">
+        <button id="start-button" class="button button-large">Start the conversation</button>
+        <p class="start-meta">About 5 minutes · speak or type</p>
+      </div>
+      <p id="start-error" class="error" role="alert"></p>
+
+      <section class="assessed" aria-labelledby="assessed-title">
+        <h2 id="assessed-title">What your feedback covers</h2>
+        <dl class="assessed-list">
+          <div><dt>Communication</dt><dd>Introducing yourself, your tone and pace, and how well you listen.</dd></div>
+          <div><dt>Consent</dt><dd>Offering real choices, accepting “no”, and never pressuring or misleading her.</dd></div>
+          <div><dt>Dignity</dt><dd>Her privacy, her worries, and treating her as the adult she is.</dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <aside class="profile" aria-labelledby="profile-title">
+      <div class="profile-head">
+        <img class="profile-portrait" src="margaret.svg" width="112" height="112" alt="Cartoon drawing of Margaret: white curly hair in a bun, round glasses, pearl earrings, a plum cardigan and a tape measure round her neck">
+        <h2 id="profile-title">About me: Margaret</h2>
+        <p class="profile-age">82 years old · lives in the care home</p>
+      </div>
+      <dl class="profile-facts">
+        <div><dt>I used to be</dt><dd>A seamstress, for most of my working life</dd></div>
+        <div><dt>People say I am</dt><dd>Private, with a dry sense of humour</dd></div>
+        <div><dt>My memory</dt><dd>Mild memory loss. I may not be sure what day it is</dd></div>
+        <div><dt>This morning</dt><dd>Sitting in my room. I have not showered and I do not feel like it</dd></div>
+      </dl>
+      <p class="profile-note">She has her reasons. Part of your job is to find them out.</p>
+    </aside>
   </div>
-  <div class="start-notes">
-    <h2>Before you start</h2>
+
+  <footer class="start-notes" aria-label="Before you start">
     <ul>
-      <li>Use Chrome and allow the microphone when asked. You can type instead at any time.</li>
-      <li>Margaret is fictional. Do not use real names or details about real residents.</li>
-      <li>Your recorded voice is sent to Google’s Gemini to turn it into text, and your words are sent to Gemini to write her replies.</li>
-      <li>If you become upset, the role-play will pause.</li>
+      <li><strong>Use Chrome</strong> and allow the microphone when asked.</li>
+      <li><strong>Margaret is fictional.</strong> Do not use real names or details about residents.</li>
+      <li><strong>Your voice and words go to Google’s Gemini</strong> to write her replies.</li>
+      <li><strong>If you become upset,</strong> the role-play pauses.</li>
     </ul>
-  </div>
+  </footer>
 </main>
 
+<!-- ============ Talk: the practice workspace ============ -->
 <main id="talk" class="screen talk" hidden>
-  <header class="bar">
-    <h1>Margaret’s room</h1>
+  <header class="topbar bar">
+    <p class="wordmark"><span class="mark" aria-hidden="true">M</span>Margaret <span class="wordmark-sub">Care conversation practice</span></p>
+    <div class="bar-center">
+      <span id="bar-face" class="bar-face" data-mood="guarded" aria-hidden="true"></span>
+      <h1 class="bar-title">Margaret’s room</h1>
+    </div>
     <div class="bar-actions">
       <button id="finish-button" class="button quiet" disabled>Finish and get feedback</button>
     </div>
   </header>
 
-  <ol id="messages" class="messages" aria-live="polite" aria-label="Conversation"></ol>
-
-  <div class="controls">
-    <p id="notice" class="notice" role="alert" hidden></p>
-    <p id="status" class="status" role="status"></p>
-    <button id="mic" class="mic" type="button" aria-disabled="true" aria-describedby="status">
-      <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span id="mic-label">Tap to speak</span>
-      <span id="mic-time" class="mic-time" aria-hidden="true" hidden>0:00</span>
-    </button>
-    <form id="type-form" class="type-form">
-      <label for="type-input">Or type what you would say</label>
-      <div class="type-row">
-        <input id="type-input" name="said" type="text" maxlength="1000" autocomplete="off" enterkeyhint="send">
-        <button class="button" type="submit">Send</button>
+  <div class="workspace">
+    <aside class="side" aria-label="About Margaret and reminders">
+      <figure id="margaret-face" class="face" data-mood="guarded">
+        <div class="face-art" aria-hidden="true"></div>
+        <span class="thought" aria-hidden="true"><i></i><i></i><i></i></span>
+        <figcaption id="face-caption" class="who" aria-live="polite">Margaret looks wary.</figcaption>
+      </figure>
+      <div class="side-person">
+        <p class="side-name">Margaret, 82</p>
+        <p class="side-meta">Retired seamstress · mild memory loss</p>
+        <p class="side-hint">Watch her face: it shows how she feels.</p>
       </div>
-    </form>
+      <h2 class="side-title">Good practice</h2>
+      <ul class="side-list">
+        <li><strong>Introduce yourself</strong> and ask before you come in.</li>
+        <li><strong>Ask, then listen.</strong> Find out what worries her.</li>
+        <li><strong>Offer real choices:</strong> when, how, shower or basin.</li>
+        <li><strong>Accept “no”.</strong> Coming back later is a good result.</li>
+        <li><strong>Never rush, order or mislead her.</strong></li>
+      </ul>
+    </aside>
+
+    <section class="conversation" aria-label="Conversation with Margaret">
+      <ol id="messages" class="messages" aria-live="polite" aria-label="Conversation"></ol>
+
+      <div class="controls">
+        <p id="notice" class="notice" role="alert" hidden></p>
+        <div class="composer">
+          <button id="mic" class="mic" type="button" aria-disabled="true" aria-describedby="status">
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="mic-label">Tap to speak</span>
+            <span id="mic-time" class="mic-time" aria-hidden="true" hidden>0:00</span>
+          </button>
+          <p id="status" class="status" role="status"></p>
+        </div>
+        <form id="type-form" class="type-form">
+          <label for="type-input">Or type what you would say</label>
+          <div class="type-row">
+            <input id="type-input" name="said" type="text" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="For example: Good morning Margaret, I’m Sam…">
+            <button class="button" type="submit">Send</button>
+          </div>
+        </form>
+        <p class="keys">Space to speak · Esc to cancel a recording</p>
+      </div>
+    </section>
   </div>
 </main>
 
+<!-- ============ Feedback: a short report ============ -->
 <main id="feedback" class="screen feedback" hidden>
-  <h1 tabindex="-1">Your feedback</h1>
-  <div id="feedback-areas" class="areas"></div>
-  <section class="try-next">
-    <h2>Next time, try saying</h2>
-    <p id="try-next"></p>
-  </section>
-  <p class="fine">This feedback was written by AI and has not been checked by a trainer. Talk it through with yours.</p>
-  <button id="again-button" class="button">Start a new conversation</button>
+  <header class="topbar">
+    <p class="wordmark"><span class="mark" aria-hidden="true">M</span>Margaret <span class="wordmark-sub">Care conversation practice</span></p>
+  </header>
+
+  <div class="report">
+    <div class="report-head">
+      <h1 tabindex="-1">Your feedback</h1>
+      <p id="feedback-outcome" class="report-outcome"></p>
+    </div>
+
+    <div id="feedback-areas" class="areas"></div>
+
+    <section class="try-next" aria-labelledby="try-next-title">
+      <h2 id="try-next-title">Next time, try saying</h2>
+      <p id="try-next"></p>
+    </section>
+
+    <div class="report-foot">
+      <button id="again-button" class="button button-large">Start a new conversation</button>
+      <p class="fine">Written by AI and not checked by a trainer. Talk it through with yours.</p>
+    </div>
+  </div>
 </main>
 
+<!-- ============ Pause: deliberately not Margaret's room ============ -->
 <dialog id="pause-screen" class="pause" aria-labelledby="pause-title">
   <div class="pause-inner">
     <h1 id="pause-title" tabindex="-1"></h1>
     <p id="pause-text"></p>
-    <p id="pause-help"></p>
+    <p id="pause-help" class="pause-help"></p>
     <div id="pause-actions" class="pause-actions">
       <button id="resume-button" class="button">I’m ready to resume</button>
       <button id="pause-finish-button" class="button quiet">Stop here and get feedback</button>
