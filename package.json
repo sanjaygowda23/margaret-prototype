@@ -1,0 +1,13 @@
+{
+  "name": "margaret",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice role-play prototype for aged-care students",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-timeout=20000",
+    "demo": "node demo/demo-server.js"
+  }
+}

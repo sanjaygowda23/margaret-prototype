@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8edef">
+  <meta name="color-scheme" content="light">
+  <title>Margaret: care conversation practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="start" class="screen start">
+  <div class="start-copy">
+    <h1>Practise a care conversation with Margaret</h1>
+    <p>Margaret is 82, a retired seamstress with mild memory loss. It is mid-morning, and she does not feel like a shower.</p>
+    <p>You are the care student who has just come into her room. Talk with her as you would in person. Getting her into the shower is not the aim: a respectful “not today” is a good result.</p>
+    <button id="start-button" class="button">Start the conversation</button>
+    <p id="start-error" class="error" role="alert"></p>
+  </div>
+  <div class="start-notes">
+    <h2>Before you start</h2>
+    <ul>
+      <li>Use Chrome and allow the microphone when asked. You can type instead at any time.</li>
+      <li>Margaret is fictional. Do not use real names or details about real residents.</li>
+      <li>Your recorded voice is sent to Google’s Gemini to turn it into text, and your words are sent to Gemini to write her replies.</li>
+      <li>If you become upset, the role-play will pause.</li>
+    </ul>
+  </div>
+</main>
+
+<main id="talk" class="screen talk" hidden>
+  <header class="bar">
+    <h1>Margaret’s room</h1>
+    <div class="bar-actions">
+      <button id="finish-button" class="button quiet" disabled>Finish and get feedback</button>
+    </div>
+  </header>
+
+  <ol id="messages" class="messages" aria-live="polite" aria-label="Conversation"></ol>
+
+  <div class="controls">
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <p id="status" class="status" role="status"></p>
+    <button id="mic" class="mic" type="button" aria-disabled="true" aria-describedby="status">
+      <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="mic-label">Tap to speak</span>
+      <span id="mic-time" class="mic-time" aria-hidden="true" hidden>0:00</span>
+    </button>
+    <form id="type-form" class="type-form">
+      <label for="type-input">Or type what you would say</label>
+      <div class="type-row">
+        <input id="type-input" name="said" type="text" maxlength="1000" autocomplete="off" enterkeyhint="send">
+        <button class="button" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<main id="feedback" class="screen feedback" hidden>
+  <h1 tabindex="-1">Your feedback</h1>
+  <div id="feedback-areas" class="areas"></div>
+  <section class="try-next">
+    <h2>Next time, try saying</h2>
+    <p id="try-next"></p>
+  </section>
+  <p class="fine">This feedback was written by AI and has not been checked by a trainer. Talk it through with yours.</p>
+  <button id="again-button" class="button">Start a new conversation</button>
+</main>
+
+<dialog id="pause-screen" class="pause" aria-labelledby="pause-title">
+  <div class="pause-inner">
+    <h1 id="pause-title" tabindex="-1"></h1>
+    <p id="pause-text"></p>
+    <p id="pause-help"></p>
+    <div id="pause-actions" class="pause-actions">
+      <button id="resume-button" class="button">I’m ready to resume</button>
+      <button id="pause-finish-button" class="button quiet">Stop here and get feedback</button>
+    </div>
+    <p id="pause-error" class="error" role="alert"></p>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
